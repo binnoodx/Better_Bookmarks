@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>New Tab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="newtab.css" />
+</head>
+<body>
+
+
+
+<!-- MAIN LAYOUT -->
+<main class="canvas">
+  <header class="profile-bar">
+  <div class="profile-list" id="profileList"></div>
+  <button class="btn-icon" id="addProfileBtn" title="Add Profile">＋</button>
+  <button class="btn-icon settings-btn" id="settingsBtn" title="Settings">⚙</button>
+</header>
+
+
+
+
+  <!-- LEFT COLUMN -->
+  <aside class="col-left">
+
+    <!-- Welcome Binod -->
+    
+    <section class="card welcome-card">
+      <div class="weather-header">
+        <span class="weather-icon" id="weatherIcon">Welcome <br/> Binod
+        </span>
+
+        
+      </div>
+      
+    </section>
+    
+    <section class="card clock-card">
+      <div class="clock" id="clock">00:00</div>
+      <div class="date" id="date">Monday, January 1</div>
+    </section>
+    <!-- Weather Widget -->
+    <section class="card weather-card">
+      <div class="weather-header">
+        <span class="weather-icon" id="weatherIcon">☀️</span>
+        <div>
+          <div class="weather-temp" id="weatherTemp">--°</div>
+          <div class="weather-desc" id="weatherDesc">Loading...</div>
+        </div>
+      </div>
+      <div class="weather-location" id="weatherLocation">Detecting location...</div>
+    </section>
+
+    <!-- Quote of the Day -->
+    <section class="card quote-card">
+      <div class="quote-mark">"</div>
+      <p class="quote-text" id="quoteText">Loading quote...</p>
+      <p class="quote-author" id="quoteAuthor">— &nbsp;</p>
+    </section>
+  </aside>
+
+  <!-- CENTER COLUMN -->
+  <section class="col-center">
+
+    <!-- PROFILE BAR -->
+
+
+    <!-- Search Bar -->
+    <div class="search-wrap">
+      <select class="engine-select" id="engineSelect">
+        <option value="https://www.google.com/search?q=">G</option>
+        <option value="https://duckduckgo.com/?q=">D</option>
+        <option value="https://www.bing.com/search?q=">B</option>
+      </select>
+      <input class="search-input" id="searchInput" type="text" placeholder="Search the web…" autocomplete="off"/>
+      <button class="search-btn" id="searchBtn">→</button>
+    </div>
+
+    <!-- Bookmarks -->
+    <div class="bookmarks-header">
+      <h2 class="section-title">Pinned</h2>
+      <button class="btn-text" id="addBookmarkBtn">+ Add</button>
+    </div>
+    <div class="bookmarks-grid" id="bookmarksGrid"></div>
+
+    <!-- Recent Tabs -->
+    <div class="section-title-row">
+      <h2 class="section-title">Recent Tabs</h2>
+    </div>
+    
+    <div class="recent-list" id="recentList"></div>
+  </section>
+
+  <!-- RIGHT COLUMN -->
+  <aside class="col-right">
+    <!-- Calendar -->
+    <section class="card calendar-card">
+      <div class="cal-header">
+        <button class="cal-nav" id="calPrev">‹</button>
+        <span class="cal-month" id="calMonth"></span>
+        <button class="cal-nav" id="calNext">›</button>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+    </section>
+
+    <!-- To-Do -->
+    <section class="card todo-card">
+      <div class="todo-header">
+        <h3 class="card-title">Tasks</h3>
+        <span class="todo-count" id="todoCount">0</span>
+      </div>
+      <div class="todo-input-row">
+        <input class="todo-input" id="todoInput" type="text" placeholder="Add a task…"/>
+        <button class="btn-add-todo" id="addTodoBtn">+</button>
+      </div>
+      <ul class="todo-list" id="todoList"></ul>
+    </section>
+  </aside>
+
+</main>
+
+<!-- MODAL: Add / Edit Bookmark -->
+<div class="modal-overlay" id="bookmarkModal">
+  <div class="modal">
+    <h3 class="modal-title">Add Bookmark</h3>
+    <input class="modal-input" id="bkTitle" type="text" placeholder="Name" />
+    <input class="modal-input" id="bkUrl" type="url" placeholder="https://..." />
+    <input class="modal-input" id="bkEmoji" type="text" placeholder="Emoji icon (e.g. 🎯)" maxlength="4" />
+    <div class="modal-actions">
+      <button class="btn-secondary" id="cancelBookmark">Cancel</button>
+      <button class="btn-primary" id="saveBookmark">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Add Profile -->
+<div class="modal-overlay" id="profileModal">
+  <div class="modal">
+    <h3 class="modal-title">New Profile</h3>
+    <input class="modal-input" id="profileName" type="text" placeholder="Profile name" />
+    <input class="modal-input" id="profileEmoji" type="text" placeholder="Emoji avatar (e.g. 🌿)" maxlength="4" />
+    <div class="modal-actions">
+      <button class="btn-secondary" id="cancelProfile">Cancel</button>
+      <button class="btn-primary" id="saveProfile">Create</button>
+    </div>
+  </div>
+</div>
+
+<script src="newtab.js"></script>
+</body>
+</html>
